@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 6 Unit 6  Lesson 1 & Lesson 2 English Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('https://lh3.googleusercontent.com/d/1l_N9DkcFk9kLXpjmSufV93dO2zUO6uGP'); /* Set background image */
+            background-size: cover; /* Ensure the image covers the entire body */
+            background-position: center center; /* Position the image in the center */
+            background-attachment: fixed; /* Keep background fixed on scroll for better mobile experience */
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 50px;
+            text-align: center;
+        }
+
+        .quiz-container {
+            margin-top: 20px;
+        }
+
+        .question {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        /* Align buttons to the center and make them responsive */
+        .quiz-container button {
+            margin: 10px 5px;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            min-width: 120px;
+        }
+
+        .quiz-container button:hover {
+            background-color: #45a049;
+        }
+
+        /* Success Theme */
+        .success-theme {
+            background-color: white;
+            color: black;
+        }
+
+        /* Full mark theme */
+        .full-mark-theme {
+            background-color: white;
+            color: black;
+        }
+
+        .congrats-message {
+            font-size: 24px;
+            color: green;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* Align questions to the left, but responsive */
+        .question-container {
+            text-align: left;
+            margin: 20px auto;
+            max-width: 800px;
+            padding: 0 10px;
+        }
+
+        /* Input Field within Sentence */
+        .answer-input {
+            border: 1px solid #ccc;
+            padding: 5px;
+            width: 150px;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .sentence {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .image-label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .image-label img {
+            margin-right: 20px;
+            max-width: 150px;
+            width: 100%;
+            height: auto;
+        }
+
+        .label-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Media queries for responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding-top: 20px;
+            }
+
+            .quiz-container button {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+                font-size: 18px;
+            }
+
+            .question-container {
+                text-align: left;
+                padding: 5px;
+            }
+
+            .image-label {
+                flex-direction: column;
+                align-items: left;
+            }
+
+            .image-label img {
+                margin-right: 0;
+                margin-bottom: 10px;
+                max-width: 150px;
+            }
+
+            .label-container {
+                align-items: left;
+            }
+
+            .answer-input {
+                width: 100%;
+                max-width: 250px;
+            }
+
+            .sentence {
+                font-size: 16px;
+            }
+
+            .congrats-message {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                width: 98%;
+            }
+
+            .quiz-container button {
+                font-size: 16px;
+                padding: 12px;
+            }
+
+            .question-container {
+                margin: 10px auto;
+            }
+
+            .image-label img {
+                max-width: 150px;
+            }
+
+            .sentence {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Grade 6 English Quiz</h1>
+    <div class="quiz-container">
+        <h4>Select Quiz Type:</h4>
+        <!-- Centered buttons for quiz types -->
+        <div>
+            <button id="start-listening">Listening Quiz</button>
+            <button id="start-matching">Matching Quiz</button>
+            <button id="start-mc">Multiple Choice Quiz</button>
+            <button id="start-objective">Objective Type Quiz</button>
+        </div>
+        <div id="quiz" class="mt-5">
+            <!-- Quiz content will appear here -->
+        </div>
+    </div>
+</div>
+
+<!-- Success Sound -->
+<audio id="success">
+    <source src="https://res.cloudinary.com/dxfq3iotg/video/upload/v1557233524/success.mp3" type="audio/mp3">
+</audio>
+
+<!-- Full Mark Sound -->
+<audio id="great_success">
+    <source src="https://drive.google.com/uc?export=download&id=1da0-IH7uhFPur6g8DP0eik-2-FD73Y00" type="audio/mp3">
+</audio>
+
+<audio id="fail">
+    <source src="https://drive.google.com/uc?export=download&id=1tyTIVYHQprAwIVA6VcE0-fYUWGW7b5gL" type="audio/mp3">
+</audio>
+
+<script>
+    let currentQuizType = '';
+    let score = 0;
+
+    // Function to load the quiz based on selected type
+    function loadQuiz(quizType) {
+        currentQuizType = quizType;
+        score = 0;
+        document.getElementById("quiz").innerHTML = ""; // Clear previous quiz
+
+        if (quizType === 'listening') {
+            loadListeningQuiz();
+        } else if (quizType === 'matching') {
+            loadMatchingQuiz();
+        } else if (quizType === 'mc') {
+            loadMultipleChoiceQuiz();
+        } else if (quizType === 'objective') {
+            loadObjectiveTypeQuiz();
+        }
+    }
+
+    // Listening Quiz: Show 4 questions
+    function loadListeningQuiz() {
+        const quizHtml = `
+            <h4>Listening Quiz</h4>
+            <div class="question-container">
+                <p><strong>Question 1:</strong> Listen to the audio and fill in the blank.</p>
+                <figure><iframe frameborder="0" width="370" height="52" src="https://drive.google.com/file/d/1XpK8nA8NRgdQDGF7xtxAh38HVW81C7bM/preview"></iframe></figure>
+                <p class="sentence">Waiter:	&nbsp; Good morning. What would you like to have?</p>
+                <p class="sentence">Woman: &nbsp; May we look at the menu first?</p>
+                <p class="sentence">Waiter:	&nbsp; Here you are.</p>
+                <p class="sentence">Woman:	 Yes, I'll have 1.<input type="text" class="answer-input" id="answer1" placeholder="Answer">.</p>
+                <p class="sentence" style="text-indent: 75px;">And what about you, Toe Toe?</p>
+                <p class="sentence">Girl: &nbsp; I'll have 2.<input type="text" class="answer-input" id="answer2" placeholder="Answer">.</p>
+                <p class="sentence">Waiter:	&nbsp; 	Would you like anything to drink?.</p>
+                <p class="sentence">Woman: &nbsp I'll have 3.<input type="text" class="answer-input" id="answer3" placeholder="Answer">.</p>
+                <p class="sentence">Girl: &nbspI'll have 4.<input type="text" class="answer-input" id="answer4" placeholder="Answer">please..</p>
+                <p class="sentence" style="text-indent: 75px;">( a few minutes later )</p>
+                <p class="sentence">Woman: &nbsp; Waiter, how much does our bill come too?</p>
+                 <p class="sentence">Waiter: &nbsp; It's 3,700 kyats.</p>
+
+            </div>
+            <div class="question-container">
+                <button class="btn" onclick="submitListeningQuiz()">Submit Quiz</button>
+            </div>
+        `;
+        document.getElementById("quiz").innerHTML = quizHtml;
+    }
+
+    // Submit Listening Quiz and check answers
+    function submitListeningQuiz() {
+        const correctAnswers = ["rice with chicken", "rice with fish", "coffee", "lime juice"];
+        let listeningAnswers = [
+            document.getElementById('answer1').value.trim().toLowerCase(),
+            document.getElementById('answer2').value.trim().toLowerCase(),
+            document.getElementById('answer3').value.trim().toLowerCase(),
+            document.getElementById('answer4').value.trim().toLowerCase()
+        ];
+
+        listeningAnswers.forEach((answer, index) => {
+            if (answer === correctAnswers[index]) {
+                score++;
+            }
+        });
+
+        showResult(4, 2, 4); // 4 questions, 2 for success, 4 for full marks
+    }
+
+    // Matching Quiz: 5 questions
+    function loadMatchingQuiz() {
+        const quizHtml = `
+            <h4>Matching Quiz</h4>
+            <div class="question-container">
+                <p><strong>Question 1:</strong></p>
+                 
+                <div class="image-label">
+                    
+                    <img src="https://lh3.googleusercontent.com/d/1CspEUlh17dq1oJU-4xlMMLT2LIIECavO" width="150" height="150" alt="Image 1">
+                    <div class="label-container">
+                        <label><input type="radio" name="match1" value="A"> chicken noodle soup</label><br>
+                        <label><input type="radio" name="match1" value="B"> lime juice</label><br>
+                        <label><input type="radio" name="match1" value="C"> fried vegetables</label><br>
+                        <label><input type="radio" name="match1" value="D"> chicken curry</label><br>
+                    </div>
+                </div>
+           
+
+                <p><strong>Question 2:</strong> Match the images with their names.</p>
+                <div class="image-label">
+                    <img src="https://lh3.googleusercontent.com/d/1XQmUCi6lsdwgYSEQsn_9TeI8WCCExEtL" width="150" height="200" alt="Image 2"><br><br>
+                    <div class="label-container">
+                        <label><input type="radio" name="match2" value="A"> chicken noodle soup</label><br>
+                        <label><input type="radio" name="match2" value="B"> lime juice</label><br>
+                        <label><input type="radio" name="match2" value="C"> fried vegetables</label><br>
+                        <label><input type="radio" name="match2" value="D"> chicken curry</label><br>
+                    </div>
+                </div>
+
+                <p><strong>Question 3:</strong> Match the images with their names.</p>
+                <div class="image-label">
+                    <img src="https://lh3.googleusercontent.com/d/1t5P4AWA1sMPDBEU8u6Tx6fTOYXFOJR4G" width="150" height="150" alt="Image 3">
+                    <div class="label-container">
+                        <label><input type="radio" name="match3" value="A"> chicken noodle soup</label><br>
+                        <label><input type="radio" name="match3" value="B"> lime juice</label><br>
+                        <label><input type="radio" name="match3" value="C"> fried vegetables</label><br>
+                        <label><input type="radio" name="match3" value="D"> chicken curry</label><br>
+                    </div>
+                </div>
+
+                <p><strong>Question 4:</strong> Match the images with their names.</p>
+                <div class="image-label">
+                    <img src="https://lh3.googleusercontent.com/d/1NKK62nWSlcZODpFdvfEugedalTv3J39X" width="150" height="150" alt="Image 4">
+                    <div class="label-container">
+                        <label><input type="radio" name="match4" value="A"> fish curry</label><br>
+                        <label><input type="radio" name="match4" value="B"> lime juice</label><br>
+                        <label><input type="radio" name="match4" value="C"> fried vegetables</label><br>
+                        <label><input type="radio" name="match4" value="D"> chicken curry</label><br>
+                    </div>
+                </div>
+
+                <p><strong>Question 5:</strong> Match the images with their names.</p>
+                <div class="image-label">
+                    
+                    <img src="https://lh3.googleusercontent.com/d/18O-MnExVGoF6cmzO-8I10Hdkdj1Mcz_v" width="150" height="150" alt="">
+                    <div class="label-container">
+                        <label><input type="radio" name="match5" value="A"> chicken noodle soup</label><br>
+                        <label><input type="radio" name="match5" value="B"> lime juice</label><br>
+                        <label><input type="radio" name="match5" value="C"> fried vegetables</label><br>
+                        <label><input type="radio" name="match5" value="D"> chicken curry</label><br>
+                    </div>
+                </div>
+            </div>
+            
+
+            <div class="question-container">
+                <button class="btn" onclick="submitAnswerMatching()">Submit Quiz</button>
+            </div>
+        `;
+        document.getElementById("quiz").innerHTML = quizHtml;
+    }
+
+    function submitAnswerMatching() {
+        const correctAnswers = ["A", "B", "C", "A", "D"]; // Set the correct answers for each question
+        for (let i = 1; i <= 5; i++) {
+            const selectedOption = document.querySelector(`input[name="match${i}"]:checked`);
+            if (selectedOption && selectedOption.value === correctAnswers[i - 1]) { // Adjust this to correct answers
+                score++;
+            }
+        }
+        showResult(5, 3, 5);
+    }
+
+    // Multiple Choice Quiz: 5 questions
+    function loadMultipleChoiceQuiz() {
+        const quizHtml = `
+            <h4>Multiple Choice Quiz</h4>
+            <div class="question-container">
+                <p><strong>Question 1:</strong> Milk is rich in ......?</p>
+                <label><input type="radio" name="mc1" value="A"> Calcium</label><br>
+                <label><input type="radio" name="mc1" value="B"> Omega 3 fatty acids</label><br>
+                <label><input type="radio" name="mc1" value="C"> protein</label><br>
+                
+                <p><strong>Question 2:</strong> ..... contain carbohydrates.</p>
+                <label><input type="radio" name="mc2" value="A"> Noodles </label><br>
+                <label><input type="radio" name="mc2" value="B"> Broccolis</label><br>
+                <label><input type="radio" name="mc2" value="C"> Chicken</label><br>
+                <p><strong>Question 3:</strong>Broccoli has .....</p>
+                <label><input type="radio" name="mc3" value="A"> vitamin A </label><br>
+                <label><input type="radio" name="mc3" value="B"> vitamin C </label><br>
+                <label><input type="radio" name="mc3" value="C"> vitamin K</label><br>
+                <p><strong>Question 4:</strong> Chocolate is good for .....</p>
+                <label><input type="radio" name="mc4" value="A">brain </label><br>
+                <label><input type="radio" name="mc4" value="B"> skin</label><br>
+                <label><input type="radio" name="mc4" value="C">memory</label><br>
+                <p><strong>Question 5:</strong> Green and Yellow vegetables are good for .....</p>
+                <label><input type="radio" name="mc5" value="A">nose</label><br>
+                <label><input type="radio" name="mc5" value="B">face</label><br>
+                <label><input type="radio" name="mc5" value="C">eyes</label><br>
+                
+            </div>
+            <div class="question-container">
+                <button class="btn" onclick="submitAnswerMC()">Submit Quiz</button>
+            </div>
+        `;
+        document.getElementById("quiz").innerHTML = quizHtml;
+    }
+
+    function submitAnswerMC() {
+        const correctAnswers = ["A", "A", "C", "B", "C"]; // Set the correct answers for each question
+        for (let i = 1; i <= 5; i++) {
+            const selectedOption = document.querySelector(`input[name="mc${i}"]:checked`);
+            if (selectedOption && selectedOption.value === correctAnswers[i - 1]) {
+                score++;
+            }
+        }
+        showResult(5, 3, 5);
+    }
+   // Objective Type Quiz: 5 questions
+    function loadObjectiveTypeQuiz() {
+        const quizHtml = `
+ <h4>Objective Type Quiz</h4>
+            <div class="question-container">
+                <p class="sentence"><strong>Question 1:</strong> the verb that mean same as ‘eat’ is <input type="text" class="answer-input" id="objectiveAnswer1" placeholder="Answer">.</p>
+                <p class="sentence"><strong>Question 2:</strong> A substance in rice bread and noodles is <input type="text" class="answer-input" id="objectiveAnswer2" placeholder="Answer">.</p>
+                <p class="sentence"><strong>Question 3:</strong>The ability to remember is <input type="text" class="answer-input" id="objectiveAnswer3" placeholder="Answer">.</p>
+                <p class="sentence"><strong>Question 4:</strong>The verb that means the same as ‘contain’ is <input type="text" class="answer-input" id="objectiveAnswer4" placeholder="Answer">.</p>
+                 <p class="sentence"><strong>Question 5:</strong> Substances in fruits and vegetables is<input type="text" class="answer-input" id="objectiveAnswer5" placeholder="Answer">.</p>
+            </div>
+             
+            <div class="question-container">
+                <button class="btn" onclick="submitAnswerObjective()">Submit Quiz</button>
+            </div>
+        `;
+        document.getElementById("quiz").innerHTML = quizHtml;
+    }
+
+    function submitAnswerObjective() {
+        const correctAnswers = ["have", "carbohydrates", "memory", "rich", "had"];
+        // Collect answers from input fields
+        objectiveAnswers = [
+            document.getElementById("objectiveAnswer1").value.trim().toLowerCase(),
+            document.getElementById("objectiveAnswer2").value.trim().toLowerCase(),
+            document.getElementById("objectiveAnswer3").value.trim().toLowerCase(),
+            document.getElementById("objectiveAnswer4").value.trim().toLowerCase(),
+            document.getElementById("objectiveAnswer5").value.trim().toLowerCase()
+        ];
+        
+        // Compare answers and update score
+        objectiveAnswers.forEach((answer, index) => {
+            if (answer === correctAnswers[index]) {
+                score++;
+            }
+        });
+        showResult(5, 3, 5); // Show results for 5 questions with thresholds for success and full mark
+    }
+
+    // Show result based on the score
+    function showResult(totalQuestions, successThreshold, fullMarkThreshold) {
+        if (score >= successThreshold) {
+            document.body.classList.add('success-theme');
+            document.getElementById("quiz").innerHTML += `<div class="congrats-message">Success! Your score: ${score} / ${totalQuestions}</div>`;
+            document.getElementById("success").play();
+            if (score === fullMarkThreshold) {
+                document.body.classList.add('full-mark-theme');
+                document.getElementById("great_success").play();
+            }
+        } else {
+            document.getElementById("quiz").innerHTML += `<div class="congrats-message">Your score: ${score} / ${totalQuestions}. Better luck next time!</div>`;
+            document.getElementById("fail").play();
+        }
+    }
+
+
+    // Event listeners for quiz type buttons
+    document.getElementById("start-listening").addEventListener("click", function() {
+        loadQuiz('listening');
+    });
+
+    document.getElementById("start-matching").addEventListener("click", function() {
+        loadQuiz('matching');
+    });
+
+    document.getElementById("start-mc").addEventListener("click", function() {
+        loadQuiz('mc');
+    });
+
+    document.getElementById("start-objective").addEventListener("click", function() {
+        loadQuiz('objective');
+    });
+</script>
+
+</body>
+</html>
